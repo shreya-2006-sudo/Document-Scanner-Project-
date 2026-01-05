@@ -1,0 +1,914 @@
+ Terminal code
+Microsoft Windows [Version 10.0.26200.7462]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\HP>mkdir document_scanner
+A subdirectory or file document_scanner already exists.
+
+C:\Users\HP>cd document_scanner
+
+C:\Users\HP\document_scanner>
+C:\Users\HP\document_scanner>python -m venv venv
+
+C:\Users\HP\document_scanner>venv\Scripts\activate
+
+(venv) C:\Users\HP\document_scanner>mkdir static
+A subdirectory or file static already exists.
+
+(venv) C:\Users\HP\document_scanner>mkdir static\uploads
+A subdirectory or file static\uploads already exists.
+
+(venv) C:\Users\HP\document_scanner>mkdir templates
+A subdirectory or file templates already exists.
+
+(venv) C:\Users\HP\document_scanner>mkdir utils
+A subdirectory or file utils already exists.
+
+(venv) C:\Users\HP\document_scanner>
+(venv) C:\Users\HP\document_scanner>
+(venv) C:\Users\HP\document_scanner>type nul > app.py
+
+(venv) C:\Users\HP\document_scanner>type nul > requirements.txt
+
+(venv) C:\Users\HP\document_scanner>type nul > templates\index.html
+
+(venv) C:\Users\HP\document_scanner>type nul > templates\result.html
+
+(venv) C:\Users\HP\document_scanner>type nul > utils\image_processing.py
+
+(venv) C:\Users\HP\document_scanner>type nul > utils\text_extraction.py
+
+(venv) C:\Users\HP\document_scanner>
+(venv) C:\Users\HP\document_scanner>notepad requirements.txt
+
+(venv) C:\Users\HP\document_scanner>pip install -r requirements.txt
+Requirement already satisfied: flask in c:\users\hp\document_scanner\venv\lib\site-packages (from -r requirements.txt (line 1)) (3.1.2)
+Requirement already satisfied: opencv-python in c:\users\hp\document_scanner\venv\lib\site-packages (from -r requirements.txt (line 2)) (4.12.0.88)
+Requirement already satisfied: pytesseract in c:\users\hp\document_scanner\venv\lib\site-packages (from -r requirements.txt (line 3)) (0.3.13)
+Requirement already satisfied: numpy in c:\users\hp\document_scanner\venv\lib\site-packages (from -r requirements.txt (line 4)) (2.2.6)
+Requirement already satisfied: Pillow in c:\users\hp\document_scanner\venv\lib\site-packages (from -r requirements.txt (line 5)) (12.1.0)
+Requirement already satisfied: blinker>=1.9.0 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask->-r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: werkzeug>=3.1.0 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: packaging>=21.3 in c:\users\hp\document_scanner\venv\lib\site-packages (from pytesseract->-r requirements.txt (line 3)) (25.0)
+Requirement already satisfied: colorama in c:\users\hp\document_scanner\venv\lib\site-packages (from click>=8.1.3->flask->-r requirements.txt (line 1)) (0.4.6)
+
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+(venv) C:\Users\HP\document_scanner>tesseract --version
+tesseract v5.5.0.20241111
+ leptonica-1.85.0
+  libgif 5.2.2 : libjpeg 8d (libjpeg-turbo 3.0.4) : libpng 1.6.44 : libtiff 4.7.0 : zlib 1.3.1 : libwebp 1.4.0 : libopenjp2 2.5.2
+ Found AVX2
+ Found AVX
+ Found FMA
+ Found SSE4.1
+ Found libarchive 3.7.7 zlib/1.3.1 liblzma/5.6.3 bz2lib/1.0.8 liblz4/1.10.0 libzstd/1.5.6
+ Found libcurl/8.11.0 Schannel zlib/1.3.1 brotli/1.1.0 zstd/1.5.6 libidn2/2.3.7 libpsl/0.21.5 libssh2/1.11.0
+
+(venv) C:\Users\HP\document_scanner>notepad utils\image_processing.py
+
+(venv) C:\Users\HP\document_scanner>notepad utils\text_extraction.py
+
+(venv) C:\Users\HP\document_scanner>notepad app.py
+
+(venv) C:\Users\HP\document_scanner>notepad templates\index.html
+
+(venv) C:\Users\HP\document_scanner>notepad templates\result.html
+
+(venv) C:\Users\HP\document_scanner>python app.py
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 143-921-038
+127.0.0.1 - - [04/Jan/2026 21:37:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Jan/2026 21:37:51] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [04/Jan/2026 21:38:09] "POST /upload HTTP/1.1" 500 -
+Traceback (most recent call last):
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\document_scanner\app.py", line 21, in upload
+    text = extract_text(processed)
+  File "C:\Users\HP\document_scanner\utils\text_extraction.py", line 7, in extract_text
+    return pytesseract.image_to_string(image)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\pytesseract\pytesseract.py", line 486, in image_to_string
+    return {
+           ^
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\pytesseract\pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\pytesseract\pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\pytesseract\pytesseract.py", line 284, in run_tesseract
+    raise TesseractError(proc.returncode, get_errors(error_string))
+pytesseract.pytesseract.TesseractError: (1, 'Error opening data file C:\\Program Files\\Tesseract-OCR/tessdata/eng.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'eng\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+127.0.0.1 - - [04/Jan/2026 21:38:09] "GET /upload?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+127.0.0.1 - - [04/Jan/2026 21:38:09] "GET /upload?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+127.0.0.1 - - [04/Jan/2026 21:38:09] "GET /upload?__debugger__=yes&cmd=resource&f=console.png&s=9odnmlRNPtaxyJBAz6vQ HTTP/1.1" 200 -
+
+(venv) C:\Users\HP\document_scanner>C:\Program Files\Tesseract-OCR\tessdata\
+'C:\Program' is not recognized as an internal or external command,
+operable program or batch file.
+                                    document_scanner\utils\text_extraction.pyvenv) C:\Users\HP\document_scanner>
+The system cannot find the path specified.
+
+(venv) C:\Users\HP\document_scanner>document_scanner\utils\text_extraction.py
+The system cannot find the path specified.
+
+(venv) C:\Users\HP\document_scanner>tesseract --list-langs
+List of available languages in "C:\Program Files\Tesseract-OCR/tessdata/" (155):
+afr
+amh
+ara
+asm
+aze
+aze_cyrl
+bel
+ben
+bod
+bos
+bre
+bul
+cat
+ceb
+ces
+chi_sim
+chi_sim_vert
+chi_tra
+chi_tra_vert
+chr
+cos
+cym
+dan
+deu
+deu_latf
+div
+dzo
+ell
+enm
+epo
+equ
+est
+eus
+fao
+fas
+fil
+fin
+fra
+frm
+fry
+gla
+gle
+glg
+grc
+guj
+hat
+heb
+hin
+hrv
+hun
+hye
+iku
+ind
+isl
+ita
+ita_old
+jav
+jpn
+jpn_vert
+kan
+kat
+kat_old
+kaz
+khm
+kir
+kmr
+kor
+lao
+lat
+lav
+lit
+ltz
+mal
+mar
+mkd
+mlt
+mon
+mri
+msa
+mya
+nep
+nld
+nor
+oci
+ori
+pan
+pol
+por
+pus
+que
+ron
+rus
+san
+script\Cherokee
+script\Cyrillic
+script\Devanagari
+script\Ethiopic
+script\Fraktur
+script\Georgian
+script\Greek
+script\Gujarati
+script\Gurmukhi
+script\HanS
+script\HanS_vert
+script\HanT
+script\HanT_vert
+script\Hangul
+script\Hangul_vert
+script\Hebrew
+script\Japanese
+script\Japanese_vert
+script\Kannada
+script\Khmer
+script\Lao
+script\Latin
+script\Malayalam
+script\Myanmar
+script\Oriya
+script\Sinhala
+script\Syriac
+script\Tamil
+script\Telugu
+script\Thaana
+script\Thai
+script\Tibetan
+script\Vietnamese
+sin
+slk
+slv
+snd
+spa
+spa_old
+sqi
+srp
+srp_latn
+sun
+swa
+swe
+syr
+tam
+tat
+tel
+tgk
+tha
+tir
+ton
+tur
+uig
+ukr
+urd
+uzb
+uzb_cyrl
+vie
+yid
+yor
+
+(venv) C:\Users\HP\document_scanner>document_scanner\utils\text_extraction.py
+The system cannot find the path specified.
+
+(venv) C:\Users\HP\document_scanner>import os
+'import' is not recognized as an internal or external command,
+operable program or batch file.
+
+(venv) C:\Users\HP\document_scanner>os.environ["TESSDATA_PREFIX"] = r"C:\Program Files\Tesseract-OCR\tessdata"
+'os.environ["TESSDATA_PREFIX"]' is not recognized as an internal or external command,
+operable program or batch file.
+
+(venv) C:\Users\HP\document_scanner>
+(venv) C:\Users\HP\document_scanner>cd document_scanner
+The system cannot find the path specified.
+
+(venv) C:\Users\HP\document_scanner>venv\Scripts\activate
+
+(venv) C:\Users\HP\document_scanner>tesseract --list-langs
+List of available languages in "C:\Program Files\Tesseract-OCR/tessdata/" (155):
+afr
+amh
+ara
+asm
+aze
+aze_cyrl
+bel
+ben
+bod
+bos
+bre
+bul
+cat
+ceb
+ces
+chi_sim
+chi_sim_vert
+chi_tra
+chi_tra_vert
+chr
+cos
+cym
+dan
+deu
+deu_latf
+div
+dzo
+ell
+enm
+epo
+equ
+est
+eus
+fao
+fas
+fil
+fin
+fra
+frm
+fry
+gla
+gle
+glg
+grc
+guj
+hat
+heb
+hin
+hrv
+hun
+hye
+iku
+ind
+isl
+ita
+ita_old
+jav
+jpn
+jpn_vert
+kan
+kat
+kat_old
+kaz
+khm
+kir
+kmr
+kor
+lao
+lat
+lav
+lit
+ltz
+mal
+mar
+mkd
+mlt
+mon
+mri
+msa
+mya
+nep
+nld
+nor
+oci
+ori
+pan
+pol
+por
+pus
+que
+ron
+rus
+san
+script\Cherokee
+script\Cyrillic
+script\Devanagari
+script\Ethiopic
+script\Fraktur
+script\Georgian
+script\Greek
+script\Gujarati
+script\Gurmukhi
+script\HanS
+script\HanS_vert
+script\HanT
+script\HanT_vert
+script\Hangul
+script\Hangul_vert
+script\Hebrew
+script\Japanese
+script\Japanese_vert
+script\Kannada
+script\Khmer
+script\Lao
+script\Latin
+script\Malayalam
+script\Myanmar
+script\Oriya
+script\Sinhala
+script\Syriac
+script\Tamil
+script\Telugu
+script\Thaana
+script\Thai
+script\Tibetan
+script\Vietnamese
+sin
+slk
+slv
+snd
+spa
+spa_old
+sqi
+srp
+srp_latn
+sun
+swa
+swe
+syr
+tam
+tat
+tel
+tgk
+tha
+tir
+ton
+tur
+uig
+ukr
+urd
+uzb
+uzb_cyrl
+vie
+yid
+yor
+
+(venv) C:\Users\HP\document_scanner>dir "C:\Program Files\Tesseract-OCR\tessdata"
+ Volume in drive C is Windows
+ Volume Serial Number is EA37-06AE
+
+ Directory of C:\Program Files\Tesseract-OCR\tessdata
+
+04-01-2026  11:17    <DIR>          .
+04-01-2026  11:06    <DIR>          ..
+04-01-2026  11:10         2,652,786 afr.traineddata
+04-01-2026  11:10         5,470,094 amh.traineddata
+04-01-2026  11:10         1,432,056 ara.traineddata
+04-01-2026  11:10         2,045,427 asm.traineddata
+04-01-2026  11:10         3,524,799 aze.traineddata
+04-01-2026  11:10         1,943,672 aze_cyrl.traineddata
+04-01-2026  11:10         3,692,098 bel.traineddata
+04-01-2026  11:10           855,841 ben.traineddata
+04-01-2026  11:10         1,966,440 bod.traineddata
+04-01-2026  11:10         2,498,242 bos.traineddata
+04-01-2026  11:10         6,335,007 bre.traineddata
+04-01-2026  11:10         1,675,212 bul.traineddata
+04-01-2026  11:10         1,146,012 cat.traineddata
+04-01-2026  11:10           716,214 ceb.traineddata
+04-01-2026  11:10         3,795,684 ces.traineddata
+04-01-2026  11:10         2,469,156 chi_sim.traineddata
+04-01-2026  11:10         1,927,902 chi_sim_vert.traineddata
+04-01-2026  11:10         2,366,642 chi_tra.traineddata
+04-01-2026  11:10         1,824,756 chi_tra_vert.traineddata
+04-01-2026  11:10           374,944 chr.traineddata
+04-01-2026  11:06    <DIR>          configs
+04-01-2026  11:10         2,299,099 cos.traineddata
+04-01-2026  11:10         2,208,919 cym.traineddata
+04-01-2026  11:10         2,580,059 dan.traineddata
+04-01-2026  11:10         1,525,436 deu.traineddata
+04-01-2026  11:11         6,423,052 deu_latf.traineddata
+04-01-2026  11:11         1,774,535 div.traineddata
+04-01-2026  11:11           449,596 dzo.traineddata
+04-01-2026  11:11         1,419,514 ell.traineddata
+04-01-2026  11:11         3,101,551 enm.traineddata
+04-01-2026  11:11         4,728,393 epo.traineddata
+04-01-2026  11:10         2,251,950 equ.traineddata
+04-01-2026  11:11         4,458,101 est.traineddata
+04-01-2026  11:11         5,175,921 eus.traineddata
+04-01-2026  11:11         3,439,772 fao.traineddata
+04-01-2026  11:11           431,500 fas.traineddata
+04-01-2026  11:11         1,841,715 fil.traineddata
+04-01-2026  11:11         7,865,732 fin.traineddata
+04-01-2026  11:11         1,130,365 fra.traineddata
+04-01-2026  11:11         2,024,948 frm.traineddata
+04-01-2026  11:11         1,906,018 fry.traineddata
+04-01-2026  11:11         3,068,307 gla.traineddata
+04-01-2026  11:11         1,181,824 gle.traineddata
+04-01-2026  11:11         2,554,555 glg.traineddata
+04-01-2026  11:11         2,246,328 grc.traineddata
+04-01-2026  11:11         1,418,394 guj.traineddata
+04-01-2026  11:11         1,976,902 hat.traineddata
+04-01-2026  11:11           961,404 heb.traineddata
+04-01-2026  11:11         1,122,751 hin.traineddata
+04-01-2026  11:11         4,103,348 hrv.traineddata
+04-01-2026  11:11         5,296,273 hun.traineddata
+04-01-2026  11:12         3,463,717 hye.traineddata
+04-01-2026  11:12         2,802,266 iku.traineddata
+04-01-2026  11:12         1,122,661 ind.traineddata
+04-01-2026  11:12         2,278,973 isl.traineddata
+04-01-2026  11:12         2,701,314 ita.traineddata
+04-01-2026  11:12         3,286,123 ita_old.traineddata
+04-01-2026  11:12         2,982,741 jav.traineddata
+11-11-2024  12:27           128,076 jaxb-api-2.3.1.jar
+04-01-2026  11:12         2,471,260 jpn.traineddata
+04-01-2026  11:12         3,037,480 jpn_vert.traineddata
+04-01-2026  11:12         3,608,331 kan.traineddata
+04-01-2026  11:12         2,524,769 kat.traineddata
+04-01-2026  11:12           423,167 kat_old.traineddata
+04-01-2026  11:12         4,734,644 kaz.traineddata
+04-01-2026  11:12         1,446,926 khm.traineddata
+04-01-2026  11:13         9,928,497 kir.traineddata
+04-01-2026  11:13         3,568,615 kmr.traineddata
+04-01-2026  11:13         1,677,415 kor.traineddata
+04-01-2026  11:13         6,386,744 lao.traineddata
+04-01-2026  11:13         3,187,463 lat.traineddata
+04-01-2026  11:13         2,717,247 lav.traineddata
+04-01-2026  11:13         3,154,896 lit.traineddata
+04-01-2026  11:13         2,606,426 ltz.traineddata
+04-01-2026  11:13         5,275,996 mal.traineddata
+04-01-2026  11:13         2,118,233 mar.traineddata
+04-01-2026  11:13         1,600,188 mkd.traineddata
+04-01-2026  11:13         2,308,796 mlt.traineddata
+04-01-2026  11:13         2,137,042 mon.traineddata
+04-01-2026  11:13           862,973 mri.traineddata
+04-01-2026  11:13         1,747,801 msa.traineddata
+04-01-2026  11:13         4,640,561 mya.traineddata
+04-01-2026  11:13         1,002,911 nep.traineddata
+04-01-2026  11:13         6,050,296 nld.traineddata
+04-01-2026  11:13         3,610,079 nor.traineddata
+04-01-2026  11:13         6,322,087 oci.traineddata
+04-01-2026  11:13         1,480,066 ori.traineddata
+04-01-2026  11:13           497,721 pan.traineddata
+11-11-2024  13:03               572 pdf.ttf
+11-11-2024  12:27           125,187 piccolo2d-core-3.0.1.jar
+11-11-2024  12:27           149,558 piccolo2d-extras-3.0.1.jar
+04-01-2026  11:13         4,765,518 pol.traineddata
+04-01-2026  11:13         1,982,756 por.traineddata
+04-01-2026  11:13         1,772,087 pus.traineddata
+04-01-2026  11:13         5,026,336 que.traineddata
+04-01-2026  11:13         2,376,323 ron.traineddata
+04-01-2026  11:14         3,861,738 rus.traineddata
+04-01-2026  11:15        12,404,677 san.traineddata
+04-01-2026  11:10    <DIR>          script
+11-11-2024  12:27            26,376 ScrollView.jar
+04-01-2026  11:15         1,727,413 sin.traineddata
+04-01-2026  11:15         4,427,661 slk.traineddata
+04-01-2026  11:15         3,003,829 slv.traineddata
+04-01-2026  11:16         1,694,035 snd.traineddata
+04-01-2026  11:17         2,294,433 spa.traineddata
+04-01-2026  11:17         2,894,755 spa_old.traineddata
+04-01-2026  11:17         1,874,705 sqi.traineddata
+04-01-2026  11:17         2,149,931 srp.traineddata
+04-01-2026  11:17         3,281,787 srp_latn.traineddata
+04-01-2026  11:17         1,369,500 sun.traineddata
+04-01-2026  11:17         2,167,651 swa.traineddata
+04-01-2026  11:17         4,167,034 swe.traineddata
+04-01-2026  11:17         2,207,208 syr.traineddata
+04-01-2026  11:17         3,237,963 tam.traineddata
+04-01-2026  11:17         1,072,896 tat.traineddata
+04-01-2026  11:17         2,769,654 tel.traineddata
+04-01-2026  11:06    <DIR>          tessconfigs
+04-01-2026  11:17         2,602,685 tgk.traineddata
+04-01-2026  11:17         1,072,600 tha.traineddata
+04-01-2026  11:17           378,822 tir.traineddata
+04-01-2026  11:17           947,249 ton.traineddata
+04-01-2026  11:17         4,550,554 tur.traineddata
+04-01-2026  11:17         2,794,272 uig.traineddata
+04-01-2026  11:17         3,825,102 ukr.traineddata
+04-01-2026  11:17         1,398,718 urd.traineddata
+04-01-2026  11:17         6,470,703 uzb.traineddata
+04-01-2026  11:17         1,563,501 uzb_cyrl.traineddata
+04-01-2026  11:17           531,275 vie.traineddata
+04-01-2026  11:17           545,606 yid.traineddata
+04-01-2026  11:17           963,400 yor.traineddata
+             127 File(s)    340,049,817 bytes
+               5 Dir(s)  120,654,680,064 bytes free
+
+(venv) C:\Users\HP\document_scanner>tesseract --list-langs
+List of available languages in "C:\Program Files\Tesseract-OCR/tessdata/" (156):
+afr
+amh
+ara
+asm
+aze
+aze_cyrl
+bel
+ben
+bod
+bos
+bre
+bul
+cat
+ceb
+ces
+chi_sim
+chi_sim_vert
+chi_tra
+chi_tra_vert
+chr
+cos
+cym
+dan
+deu
+deu_latf
+div
+dzo
+ell
+eng
+enm
+epo
+equ
+est
+eus
+fao
+fas
+fil
+fin
+fra
+frm
+fry
+gla
+gle
+glg
+grc
+guj
+hat
+heb
+hin
+hrv
+hun
+hye
+iku
+ind
+isl
+ita
+ita_old
+jav
+jpn
+jpn_vert
+kan
+kat
+kat_old
+kaz
+khm
+kir
+kmr
+kor
+lao
+lat
+lav
+lit
+ltz
+mal
+mar
+mkd
+mlt
+mon
+mri
+msa
+mya
+nep
+nld
+nor
+oci
+ori
+pan
+pol
+por
+pus
+que
+ron
+rus
+san
+script\Cherokee
+script\Cyrillic
+script\Devanagari
+script\Ethiopic
+script\Fraktur
+script\Georgian
+script\Greek
+script\Gujarati
+script\Gurmukhi
+script\HanS
+script\HanS_vert
+script\HanT
+script\HanT_vert
+script\Hangul
+script\Hangul_vert
+script\Hebrew
+script\Japanese
+script\Japanese_vert
+script\Kannada
+script\Khmer
+script\Lao
+script\Latin
+script\Malayalam
+script\Myanmar
+script\Oriya
+script\Sinhala
+script\Syriac
+script\Tamil
+script\Telugu
+script\Thaana
+script\Thai
+script\Tibetan
+script\Vietnamese
+sin
+slk
+slv
+snd
+spa
+spa_old
+sqi
+srp
+srp_latn
+sun
+swa
+swe
+syr
+tam
+tat
+tel
+tgk
+tha
+tir
+ton
+tur
+uig
+ukr
+urd
+uzb
+uzb_cyrl
+vie
+yid
+yor
+
+(venv) C:\Users\HP\document_scanner>cd document_scanner
+The system cannot find the path specified.
+
+(venv) C:\Users\HP\document_scanner>venv\Scripts\activate
+
+(venv) C:\Users\HP\document_scanner>python app.py
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 143-921-038
+127.0.0.1 - - [04/Jan/2026 22:10:19] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Jan/2026 22:10:30] "POST /upload HTTP/1.1" 500 -
+Traceback (most recent call last):
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\document_scanner\app.py", line 20, in upload
+    processed = preprocess_image(path)
+  File "C:\Users\HP\document_scanner\utils\image_processing.py", line 5, in preprocess_image
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+cv2.error: OpenCV(4.12.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\color.cpp:199: error: (-215:Assertion failed) !_src.empty() in function 'cv::cvtColor'
+
+127.0.0.1 - - [04/Jan/2026 22:10:30] "GET /upload?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+127.0.0.1 - - [04/Jan/2026 22:10:30] "GET /upload?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+127.0.0.1 - - [04/Jan/2026 22:10:30] "GET /upload?__debugger__=yes&cmd=resource&f=console.png&s=QegeXy7U8gY4Lg3OMTKq HTTP/1.1" 200 -
+127.0.0.1 - - [04/Jan/2026 22:17:46] "POST /upload HTTP/1.1" 500 -
+Traceback (most recent call last):
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\HP\document_scanner\venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\document_scanner\app.py", line 20, in upload
+    processed = preprocess_image(path)
+  File "C:\Users\HP\document_scanner\utils\image_processing.py", line 5, in preprocess_image
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+cv2.error: OpenCV(4.12.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\color.cpp:199: error: (-215:Assertion failed) !_src.empty() in function 'cv::cvtColor'
+
+127.0.0.1 - - [04/Jan/2026 22:17:46] "GET /upload?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 304 -
+127.0.0.1 - - [04/Jan/2026 22:17:46] "GET /upload?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 304 -
+127.0.0.1 - - [04/Jan/2026 22:17:46] "GET /upload?__debugger__=yes&cmd=resource&f=console.png&s=QegeXy7U8gY4Lg3OMTKq HTTP/1.1" 304 -
+
+(venv) C:\Users\HP\document_scanner>utils/image_processing.py
+'utils' is not recognized as an internal or external command,
+operable program or batch file.
+
+(venv) C:\Users\HP\document_scanner>utils/image_processing.py
+'utils' is not recognized as an internal or external command,
+operable program or batch file.
+
+(venv) C:\Users\HP\document_scanner>app.py
+
+(venv) C:\Users\HP\document_scanner>
+[main 2026-01-04T16:51:17.779Z] update#setState idle
+[main 2026-01-04T16:51:47.783Z] update#setState checking for updates
+[main 2026-01-04T16:51:48.044Z] update#setState idle
+
+
+(venv) C:\Users\HP\document_scanner>doskey /history > commands.txt
+
+(venv) C:\Users\HP\document_scanner>cd document_scanner
+The system cannot find the path specified.
+
+(venv) C:\Users\HP\document_scanner>python -m venv venv
+Unable to copy 'C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.2544.0_x64__qbz5n2kfra8p0\\Lib\\venv\\scripts\\nt\\venvlauncher.exe' to 'C:\\Users\\HP\\document_scanner\\venv\\Scripts\\python.exe'
+
+(venv) C:\Users\HP\document_scanner>venv\Scripts\activate
+
+(venv) C:\Users\HP\document_scanner>pip install flask opencv-python pytesseract
+Requirement already satisfied: flask in c:\users\hp\document_scanner\venv\lib\site-packages (3.1.2)
+Requirement already satisfied: opencv-python in c:\users\hp\document_scanner\venv\lib\site-packages (4.12.0.88)
+Requirement already satisfied: pytesseract in c:\users\hp\document_scanner\venv\lib\site-packages (0.3.13)
+Requirement already satisfied: blinker>=1.9.0 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask) (8.3.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask) (3.0.3)
+Requirement already satisfied: werkzeug>=3.1.0 in c:\users\hp\document_scanner\venv\lib\site-packages (from flask) (3.1.4)
+Requirement already satisfied: numpy<2.3.0,>=2 in c:\users\hp\document_scanner\venv\lib\site-packages (from opencv-python) (2.2.6)
+Requirement already satisfied: packaging>=21.3 in c:\users\hp\document_scanner\venv\lib\site-packages (from pytesseract) (25.0)
+Requirement already satisfied: Pillow>=8.0.0 in c:\users\hp\document_scanner\venv\lib\site-packages (from pytesseract) (12.1.0)
+Requirement already satisfied: colorama in c:\users\hp\document_scanner\venv\lib\site-packages (from click>=8.1.3->flask) (0.4.6)
+
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+(venv) C:\Users\HP\document_scanner>python app.py
+Traceback (most recent call last):
+  File "C:\Users\HP\document_scanner\app.py", line 2, in <module>
+    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+
+(venv) C:\Users\HP\document_scanner>
+(venv) C:\Users\HP\document_scanner>cmd /k doskey /history > commands.txt
+
+
+cmd /k doskey /history > commands.txt^X^X
+'' is not recognized as an internal or external command,
+operable program or batch file.
+cmd /k doskey /history > commands.txt
+The process cannot access the file because it is being used by another process.
+cmd /k doskey /history > commands.txt
+The process cannot access the file because it is being used by another process.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
